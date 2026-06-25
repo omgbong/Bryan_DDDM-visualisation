@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#00505c" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗣️</text></svg>"
+    />
+    <title>SDA · Mandarin Sales Assistant</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- pinyin-pro (vendored locally): tone-marked Han Yu Pin Yin from Hanzi, works offline -->
+    <script src="vendor/pinyin-pro.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>讲华语 · Sales Assistant</h1>
+      <p class="subtitle">
+        Type a keyword or tap a preset — get something to say in Mandarin.
+      </p>
+    </header>
+
+    <main>
+      <!-- Keyword input -->
+      <section class="panel">
+        <form id="keyword-form" autocomplete="off">
+          <input
+            id="keyword-input"
+            type="text"
+            placeholder="e.g. intro, construction, email, busy…"
+            aria-label="Keyword"
+          />
+          <button type="submit" id="respond-btn">Respond</button>
+        </form>
+        <p class="hint">
+          Free-text keywords use AI to think on your behalf. Presets below are
+          instant.
+        </p>
+      </section>
+
+      <!-- Result -->
+      <section id="result" class="result hidden" aria-live="polite">
+        <div class="result-meta">
+          <span id="result-topic" class="topic-tag"></span>
+          <span id="result-source" class="source-tag"></span>
+        </div>
+
+        <div class="line hanzi-line">
+          <div class="line-body" id="out-hanzi"></div>
+          <div class="line-actions">
+            <button class="icon-btn" id="speak-btn" title="Speak (zh-CN)">🔊</button>
+            <button class="icon-btn" id="copy-btn" title="Copy Chinese">⧉</button>
+          </div>
+        </div>
+
+        <div class="line pinyin-line">
+          <span class="label">Pinyin</span>
+          <div class="line-body" id="out-pinyin"></div>
+        </div>
+
+        <div class="line english-line">
+          <span class="label">English</span>
+          <div class="line-body" id="out-english"></div>
+        </div>
+      </section>
+
+      <p id="status-msg" class="status-msg hidden"></p>
+
+      <!-- Scheduler -->
+      <section class="panel scheduler">
+        <h2>Schedule a time</h2>
+        <div class="sched-row">
+          <select id="sched-day" aria-label="Day"></select>
+          <input
+            id="sched-time"
+            type="text"
+            value="10am"
+            aria-label="Time"
+            placeholder="10am"
+          />
+          <button id="sched-btn" type="button">Ask if free</button>
+        </div>
+        <button id="sched-generic" type="button" class="link-btn">
+          Or: defer details &amp; offer to arrange a meeting →
+        </button>
+      </section>
+
+      <!-- Preset chips -->
+      <section class="panel presets">
+        <h2>Quick presets</h2>
+        <div id="preset-groups"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      Skills Development Academy · <span>sda.edu.sg</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
